@@ -52,7 +52,7 @@ export default function TimelineTab() {
   };
 
   return (
-    <div id="timeline-tab" className="grid grid-cols-12 gap-6 p-1 max-w-7xl mx-auto">
+    <div id="timeline-tab" className="grid grid-cols-12 gap-4 lg:gap-6 p-1 max-w-7xl mx-auto">
       
       {/* LEFT COLUMN: Animated Temporal Wave Chart */}
       <div className="col-span-12 lg:col-span-8 flex flex-col gap-6">
@@ -186,7 +186,7 @@ export default function TimelineTab() {
             </div>
 
             {/* X-Axis time markers */}
-            <div className="flex justify-between px-1 mt-6 text-[10px] font-mono text-[#57729F]">
+            <div className="flex justify-between px-1 mt-6 text-[10px] font-mono text-[#57729F] overflow-x-auto gap-1">
               {TIMELINE_DATA.map((item, i) => (
                 <button 
                   key={i}

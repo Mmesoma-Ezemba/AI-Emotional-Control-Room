@@ -85,7 +85,7 @@ export default function ReportTab({ currentState, resetRunCount }: ReportTabProp
   };
 
   return (
-    <div id="report-tab" className="grid grid-cols-12 gap-6 p-1 max-w-7xl mx-auto relative">
+    <div id="report-tab" className="grid grid-cols-12 gap-4 lg:gap-6 p-1 max-w-7xl mx-auto relative">
       
       {/* Toast Alert Notification for export */}
       {showNotification && (
@@ -191,7 +191,7 @@ export default function ReportTab({ currentState, resetRunCount }: ReportTabProp
       <div className="col-span-12 lg:col-span-7 flex flex-col gap-6">
         
         {/* Core diagnostic scroll card */}
-        <div className="p-6 rounded-2xl bg-[#0C1222]/80 backdrop-blur-md border border-[#141E34] relative overflow-hidden flex-1 flex flex-col justify-between min-h-[460px]">
+        <div className="p-4 sm:p-6 rounded-2xl bg-[#0C1222]/80 backdrop-blur-md border border-[#141E34] relative overflow-hidden flex-1 flex flex-col justify-between min-h-[380px] lg:min-h-[460px]">
           
           <div>
             <div className="flex items-center justify-between border-b border-[#141D32] pb-4 mb-5">

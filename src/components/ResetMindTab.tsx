@@ -429,7 +429,7 @@ export default function ResetMindTab({ currentState, onSetCalmState }: ResetMind
   };
 
   return (
-    <div id="reset-mind-tab" className="relative flex flex-col items-center justify-center p-1 min-h-[500px] max-w-7xl mx-auto w-full select-none">
+    <div id="reset-mind-tab" className="relative flex flex-col items-center justify-center p-1 min-h-[400px] lg:min-h-[500px] max-w-7xl mx-auto w-full select-none">
       
       {/* 1. IDLE STATE: Large interactive key to boot recovery sequence */}
       {!isActive ? (
@@ -496,7 +496,7 @@ export default function ResetMindTab({ currentState, onSetCalmState }: ResetMind
           </div>
 
           {/* STEP CONTROLLERS */}
-          <div className="p-8 md:p-12 min-h-[380px] flex flex-col justify-between">
+          <div className="p-4 sm:p-8 md:p-12 min-h-[320px] sm:min-h-[380px] flex flex-col justify-between">
             
             {/* STEP 1: Interactive Breathing timing sync code */}
             {currentStep === 1 && (

@@ -99,7 +99,7 @@ export default function OverviewTab({ currentState, onStateChange, systemLatenci
   };
 
   return (
-    <div id="overview-tab" className="grid grid-cols-12 gap-6 p-1 max-w-7xl mx-auto">
+    <div id="overview-tab" className="grid grid-cols-12 gap-4 lg:gap-6 p-1 max-w-7xl mx-auto">
       
       {/* LEFT COLUMN: System Meters & Hardware Scanners */}
       <div className="col-span-12 lg:col-span-5 flex flex-col gap-6">
@@ -225,7 +225,7 @@ export default function OverviewTab({ currentState, onStateChange, systemLatenci
       <div className="col-span-12 lg:col-span-7 flex flex-col gap-6">
         
         {/* Master stability canvas card */}
-        <div className="p-6 rounded-2xl bg-[#0C1222]/80 backdrop-blur-md border border-[#141E34] flex-1 flex flex-col justify-between relative min-h-[480px]">
+        <div className="p-4 sm:p-6 rounded-2xl bg-[#0C1222]/80 backdrop-blur-md border border-[#141E34] flex-1 flex flex-col justify-between relative min-h-[360px] lg:min-h-[480px]">
           
           {/* Header row */}
           <div className="flex items-center justify-between mb-4">
@@ -294,14 +294,14 @@ export default function OverviewTab({ currentState, onStateChange, systemLatenci
               </div>
 
               {/* Floating Sub Nodes overlay */}
-              <div className="absolute left-[-20px] top-[40px] p-2 bg-[#0C1222]/90 border border-[#172547] rounded-lg shadow-xl text-left scale-90 select-none backdrop-blur-sm">
+              <div className="absolute left-[-20px] top-[40px] p-2 bg-[#0C1222]/90 border border-[#172547] rounded-lg shadow-xl text-left scale-90 select-none backdrop-blur-sm hidden sm:block">
                 <div className="flex items-center gap-1.5 text-[9px] font-mono text-[#5C739A]">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                   <span>Node Alpha: Optimized</span>
                 </div>
               </div>
 
-              <div className="absolute right-[-24px] bottom-[30px] p-2 bg-[#0C1222]/90 border border-[#172547] rounded-lg shadow-xl text-left scale-90 select-none backdrop-blur-sm">
+              <div className="absolute right-[-24px] bottom-[30px] p-2 bg-[#0C1222]/90 border border-[#172547] rounded-lg shadow-xl text-left scale-90 select-none backdrop-blur-sm hidden sm:block">
                 <div className="flex items-center gap-1.5 text-[9px] font-mono text-[#5C739A]">
                   <span className={`w-1.5 h-1.5 rounded-full ${currentState.id === 'OVERLOADED' ? 'bg-rose-400 animate-ping' : 'bg-cyan-400'}`} />
                   <span>Node Beta: {currentState.id === 'OVERLOADED' ? 'Align Failure' : 'Coherent'}</span>
