@@ -1,0 +1,6 @@
+{
+  "name": "AI Emotional Control Room",
+  "description": "A futuristic AI-powered emotional operating system that visualizes, analyzes, and helps users regulate their emotional state through an interactive system dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
