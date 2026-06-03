@@ -46,7 +46,7 @@ export default function InsightsTab() {
   };
 
   return (
-    <div id="insights-tab" className="grid grid-cols-12 gap-6 p-1 max-w-7xl mx-auto">
+    <div id="insights-tab" className="grid grid-cols-12 gap-4 lg:gap-6 p-1 max-w-7xl mx-auto">
       
       {/* LEFT COLUMN: Stress Trigger Selector Grid */}
       <div className="col-span-12 lg:col-span-5 flex flex-col gap-5">
@@ -141,7 +141,7 @@ export default function InsightsTab() {
       <div className="col-span-12 lg:col-span-7 flex flex-col gap-6">
         
         {/* Main analytical container */}
-        <div className="p-6 rounded-2xl bg-[#0C1222]/80 backdrop-blur-md border border-[#141E34] relative overflow-hidden flex-1 flex flex-col justify-between min-h-[460px]">
+        <div className="p-4 sm:p-6 rounded-2xl bg-[#0C1222]/80 backdrop-blur-md border border-[#141E34] relative overflow-hidden flex-1 flex flex-col justify-between min-h-[380px] lg:min-h-[460px]">
           {/* Cybernetic details at borders */}
           <div className="absolute right-0 top-0 w-24 h-24 rounded-full bg-gradient-to-br from-cyan-400/5 to-transparent blur-2xl pointer-events-none" />
           

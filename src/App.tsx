@@ -34,6 +34,7 @@ export default function App() {
   const [currentState, setCurrentState] = useState<EmotionalStateConfig>(EMOTIONAL_STATES.NEUTRAL);
   const [resetRunCount, setResetRunCount] = useState(0);
   const [showDemoGuide, setShowDemoGuide] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   // Fluctuating system simulated latencies to make the OS feel completely alive
   const [systemLatencies, setSystemLatencies] = useState({ ram: 34, ping: 12, load: 24 });
@@ -138,6 +139,8 @@ export default function App() {
           setCurrentTab={setCurrentTab} 
           currentState={currentState}
           resetRunCount={resetRunCount}
+          isOpen={sidebarOpen}
+          onClose={() => setSidebarOpen(false)}
         />
 
         {/* Right workspace: Header + scrollable core screen panels */}
@@ -148,10 +151,11 @@ export default function App() {
             currentState={currentState} 
             onStateChange={handleStateChange}
             systemLatencies={systemLatencies}
+            onMenuToggle={() => setSidebarOpen(!sidebarOpen)}
           />
 
           {/* Interactive Screen container */}
-          <main className="flex-1 overflow-y-auto px-8 py-6 relative">
+          <main className="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 py-4 lg:py-6 relative">
             <div 
               key={`${currentState.id}-${currentTab}`}
               className="animate-[fadeIn_0.6s_ease-in-out_1]"
@@ -162,7 +166,7 @@ export default function App() {
 
           {/* 3. PERSISTENT DEMO TRAIL COMPONENT FOR JUDGING */}
           {showDemoGuide && (
-            <div className="px-8 py-3 bg-[#0A0E1A] border-t border-[#131E35] flex items-center justify-between select-none shrink-0">
+            <div className="px-3 sm:px-6 lg:px-8 py-2 sm:py-3 bg-[#0A0E1A] border-t border-[#131E35] flex items-center justify-between select-none shrink-0 gap-2">
               <div className="flex items-center gap-3 shrink-0">
                 <div className="p-1 px-2.5 rounded bg-amber-500/10 border border-amber-500/20 text-amber-400 text-[10px] font-mono font-semibold flex items-center gap-1">
                   <Bookmark className="h-3.5 w-3.5" />

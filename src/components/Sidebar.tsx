@@ -20,9 +20,11 @@ interface SidebarProps {
   setCurrentTab: (tab: TabId) => void;
   currentState: EmotionalStateConfig;
   resetRunCount: number;
+  isOpen: boolean;
+  onClose: () => void;
 }
 
-export default function Sidebar({ currentTab, setCurrentTab, currentState, resetRunCount }: SidebarProps) {
+export default function Sidebar({ currentTab, setCurrentTab, currentState, resetRunCount, isOpen, onClose }: SidebarProps) {
   const menuItems = [
     { id: 'overview' as TabId, label: 'Overview', icon: LayoutDashboard, desc: 'Emotional CPU & Sensors' },
     { id: 'timeline' as TabId, label: 'Timeline', icon: TrendingUp, desc: 'Temporal Wave Drift' },
@@ -40,9 +42,21 @@ export default function Sidebar({ currentTab, setCurrentTab, currentState, reset
   };
 
   return (
+    <>
+    {/* Mobile backdrop overlay */}
+    {isOpen && (
+      <div 
+        className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 md:hidden"
+        onClick={onClose}
+      />
+    )}
     <aside 
       id="sidebar" 
-      className="w-72 bg-[#080B13]/90 border-r border-[#192239] flex flex-col justify-between p-5 pb-4 lg:p-6 z-10 shrink-0 select-none h-full overflow-y-auto"
+      className="bg-[#080B13]/95 border-r border-[#192239] flex flex-col justify-between p-5 pb-4 lg:p-6 select-none overflow-y-auto w-72 fixed inset-y-0 left-0 z-50"
+      style={{
+        transform: isOpen ? 'translateX(0)' : 'translateX(-100%)',
+        transition: 'transform 300ms ease-in-out',
+      }}
     >
       {/* Top Brand Logo */}
       <div className="space-y-3 lg:space-y-4 shrink-0">
@@ -84,7 +98,7 @@ export default function Sidebar({ currentTab, setCurrentTab, currentState, reset
             <button
               key={item.id}
               id={`nav-${item.id}`}
-              onClick={() => setCurrentTab(item.id)}
+              onClick={() => { setCurrentTab(item.id); onClose(); }}
               className={`w-full text-left flex items-center gap-3 px-3.5 py-2.5 lg:px-4 lg:py-3 rounded-xl transition-all duration-300 group relative ${
                 isActive 
                   ? 'bg-gradient-to-r from-[#111933] to-[#0A1021] border border-cyan-500/30 text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.05),0_0_15px_rgba(6,182,212,0.15)] pointer-events-none'
@@ -147,5 +161,6 @@ export default function Sidebar({ currentTab, setCurrentTab, currentState, reset
         </div>
       </div>
     </aside>
+    </>
   );
 }
