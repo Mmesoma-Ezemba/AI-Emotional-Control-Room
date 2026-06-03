@@ -52,7 +52,11 @@ export default function Sidebar({ currentTab, setCurrentTab, currentState, reset
     )}
     <aside 
       id="sidebar" 
-      className={`bg-[#080B13]/95 border-r border-[#192239] flex flex-col justify-between p-5 pb-4 lg:p-6 select-none overflow-y-auto transition-transform duration-300 ease-in-out fixed inset-y-0 left-0 z-50 w-72 ${isOpen ? 'translate-x-0' : '-translate-x-full'} md:relative md:translate-x-0 md:shrink-0 md:z-10`}
+      className="bg-[#080B13]/95 border-r border-[#192239] flex flex-col justify-between p-5 pb-4 lg:p-6 select-none overflow-y-auto w-72 fixed inset-y-0 left-0 z-50"
+      style={{
+        transform: isOpen ? 'translateX(0)' : 'translateX(-100%)',
+        transition: 'transform 300ms ease-in-out',
+      }}
     >
       {/* Top Brand Logo */}
       <div className="space-y-3 lg:space-y-4 shrink-0">
